@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Archives | 두더지 교육 실험실</title>
+    <link rel="shortcut icon" href="favicon.png?v=20260606_2333" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css?v=20260608_0024">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Mole<span class="desktop-space"> </span><br class="mobile-br">Edu Lab</a>
+            <nav class="nav-links">
+                <a href="index.html">Main</a>
+                <a href="lectures.html">Lectures</a>
+                <a href="articles.html">Articles</a>
+                <a href="archives.html" class="active">Archives</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 150px;">
+            <div class="board-header">
+                <h1><span class="highlight-text">Archives</span></h1>
+                <!-- Admin Only Write Button -->
+                <a href="#" class="btn btn-admin btn-hidden">+ Write Archive</a>
+            </div>
+
+            <div class="album-grid" id="board-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <a href="admin.html" style="color: var(--text-secondary); text-decoration: none;">&copy; 2026 두더지 교육 실험실 (Mole Education Lab). All rights reserved.</a>
+        </p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="js/data.js?v=20260726_1910"></script>
+    <script src="js/board.js?v=20260726_1910"></script>
+    <script src="js/main.js?v=20260726_1910"></script>
+</body>
+</html>

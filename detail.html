@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Post | 두더지 교육 실험실</title>
+    <link rel="shortcut icon" href="favicon.png?v=20260606_2333" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css?v=20260608_0024">
+    <style>
+        .post-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .post-title {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            word-break: keep-all;
+        }
+        .post-date {
+            color: var(--text-accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .post-image {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 24px;
+            margin-bottom: 60px;
+        }
+        .post-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ffffff;
+            max-width: 800px;
+            margin: 0 auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        @media (max-width: 768px) {
+            .post-content {
+                font-size: 1.05rem;
+            }
+            .post-image {
+                margin-bottom: 40px;
+                border-radius: 16px;
+            }
+            .post-header {
+                margin-bottom: 40px;
+            }
+        }
+        .post-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            margin: 20px auto;
+        }
+        .post-content iframe,
+        .post-content .ql-video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: none;
+            display: block;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Mole<span class="desktop-space"> </span><br class="mobile-br">Edu Lab</a>
+            <nav class="nav-links">
+                <a href="index.html">Main</a>
+                <a href="lectures.html">Lectures</a>
+                <a href="articles.html">Articles</a>
+                <a href="archives.html">Archives</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding-top: 150px; max-width: 1000px;">
+            <div class="post-header">
+                <div class="post-date" id="viewDate"></div>
+                <h1 class="post-title" id="viewTitle">Loading...</h1>
+            </div>
+            
+            <img id="viewImage" src="" alt="Post Image" class="post-image" style="display: none;">
+            
+            <div class="post-content" id="viewContent"></div>
+            
+            <div style="text-align: center; margin-top: 80px;">
+                <button class="btn" onclick="window.history.back()">목록으로 돌아가기</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <a href="admin.html" style="color: var(--text-secondary); text-decoration: none;">&copy; 2026 두더지 교육 실험실 (Mole Education Lab). All rights reserved.</a>
+        </p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="js/data.js?v=20260608_0024"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category') || 'lectures';
+            const id = urlParams.get('id');
+
+            if (id) {
+                const post = await getPost(category, id);
+                if (post) {
+                    document.title = post.title + " | 두더지 교육 실험실";
+                    document.getElementById('viewTitle').innerText = post.title;
+                    document.getElementById('viewDate').innerText = post.date;
+                    document.getElementById('viewContent').innerHTML = post.content || post.desc;
+                    if (post.img) {
+                        const imgEl = document.getElementById('viewImage');
+                        imgEl.src = post.img;
+                        imgEl.style.display = 'block';
+                    }
+
+                    // Record post view
+                    if (typeof recordPostView === 'function') {
+                        recordPostView(category, id, post.title);
+                    }
+                } else {
+                    document.getElementById('viewTitle').innerText = 'Post not found';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

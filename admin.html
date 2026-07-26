@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin System | 두더지 교육 실험실</title>
+    <link rel="shortcut icon" href="favicon.png?v=20260606_2333" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css?v=20260608_0024">
+    <script>
+        // If already logged in, redirect to main and show option to logout or just allow logout.
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('mole_admin_logged_in') === 'true';
+            if (isLoggedIn) {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('logoutPanel').style.display = 'block';
+            }
+        });
+    </script>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Mole<span class="desktop-space"> </span><br class="mobile-br">Edu Lab</a>
+            <nav class="nav-links">
+                <a href="index.html">Main</a>
+                <a href="lectures.html">Lectures</a>
+                <a href="articles.html">Articles</a>
+                <a href="archives.html">Archives</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-container">
+            <div id="loginForm">
+                <h2>Admin Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="adminId">ID</label>
+                        <input type="text" id="adminId" required placeholder="Enter ID" autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="adminPw">Password</label>
+                        <input type="password" id="adminPw" required placeholder="Enter Password" autocomplete="off">
+                    </div>
+                    <p id="errorMsg" style="color: #ff4757; font-size: 0.85rem; display: none; margin-bottom: 15px;">아이디 또는 비밀번호가 틀렸습니다.</p>
+                    <button type="submit" class="btn auth-btn">Login</button>
+                </form>
+            </div>
+
+            <div id="logoutPanel" style="display: none;">
+                <h2>Admin Panel</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 30px;">관리자로 로그인되어 있습니다.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 40px; flex-direction: column; align-items: center;">
+                    <a href="insights.html" class="btn" style="width: 100%; max-width: 200px; background: var(--text-accent); color: white;">Go to Insights</a>
+                    <a href="index.html" class="btn" style="width: 100%; max-width: 200px;">Go to Main</a>
+                    <button onclick="handleLogout()" class="btn" style="width: 100%; max-width: 200px; background-color: #ff4757; color: white;">Logout</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="js/data.js?v=20260608_0024"></script>
+    <script src="js/main.js?v=20260608_0024"></script>
+</body>
+</html>

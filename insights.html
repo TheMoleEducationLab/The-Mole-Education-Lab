@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Insights Dashboard | 두더지 교육 실험실</title>
+    <link rel="shortcut icon" href="favicon.png?v=20260606_2333" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css?v=20260608_0024">
+    <script>
+        // Check authentication before page loads
+        if (localStorage.getItem('mole_admin_logged_in') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Mole<span class="desktop-space"> </span><br class="mobile-br">Edu Lab</a>
+            <nav class="nav-links">
+                <a href="index.html">Main</a>
+                <a href="lectures.html">Lectures</a>
+                <a href="articles.html">Articles</a>
+                <a href="archives.html">Archives</a>
+                <!-- Insights link will be added by main.js -->
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="board-container">
+            <div class="insights-container" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 30px; text-align: left; margin-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                    <h3 style="margin: 0; font-size: 1.5rem; color: #fff;">📊 Insights Dashboard</h3>
+                    <div class="insights-controls" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <button id="btnDaily" class="btn" style="padding: 5px 12px; font-size: 0.9rem;">일별</button>
+                        <button id="btnWeekly" class="btn" style="padding: 5px 12px; font-size: 0.9rem;">주별</button>
+                        <button id="btnMonthly" class="btn" style="padding: 5px 12px; font-size: 0.9rem;">월별</button>
+                        <button id="btnYearly" class="btn" style="padding: 5px 12px; font-size: 0.9rem;">1년</button>
+                        <span style="color: var(--text-secondary);">|</span>
+                        <input type="date" id="startDate" style="background: transparent; color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 4px; color-scheme: dark;">
+                        <span>~</span>
+                        <input type="date" id="endDate" style="background: transparent; color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 4px; color-scheme: dark;">
+                        <button id="btnCustom" class="btn" style="padding: 5px 12px; font-size: 0.9rem; border: 1px solid var(--text-accent); background: transparent; color: var(--text-accent);">조회</button>
+                        <button id="btnExcelExport" class="btn" style="padding: 5px 12px; font-size: 0.9rem; background: #2e7d32; color: #fff; border: 1px solid #1b5e20;">📥 엑셀 저장</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr; gap: 30px;">
+                    <div class="insights-card">
+                        <h4 style="margin-bottom: 15px; color: var(--text-secondary); font-weight: 500;">방문자 추이</h4>
+                        <div style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="siteViewsChart"></canvas>
+                        </div>
+                        <p id="totalViewsText" style="text-align: right; margin-top: 10px; font-weight: bold; color: var(--text-accent);"></p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                        <div class="insights-card">
+                            <h4 style="margin-bottom: 15px; color: var(--text-secondary); font-weight: 500;">선택 기간 인기 게시물 (Top Posts)</h4>
+                            <div id="topPostsList" style="display: flex; flex-direction: column; gap: 10px;">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <div class="insights-card">
+                            <h4 style="margin-bottom: 15px; color: var(--text-secondary); font-weight: 500;">실시간 누적 조회수 (모든 게시물)</h4>
+                            <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                                <button id="btnAllPosts" class="btn" style="padding: 3px 8px; font-size: 0.8rem; background: var(--text-accent); border: 1px solid var(--text-accent); color: #fff;">전체</button>
+                                <button id="btnLecturesPosts" class="btn" style="padding: 3px 8px; font-size: 0.8rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-secondary);">Lectures</button>
+                                <button id="btnArticlesPosts" class="btn" style="padding: 3px 8px; font-size: 0.8rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-secondary);">Articles</button>
+                                <button id="btnArchivesPosts" class="btn" style="padding: 3px 8px; font-size: 0.8rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-secondary);">Archives</button>
+                            </div>
+                            <div id="allPostsViewsList" style="display: flex; flex-direction: column; gap: 10px; max-height: 350px; overflow-y: auto; padding-right: 5px;">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <a href="admin.html" style="color: var(--text-secondary); text-decoration: none;">&copy; 2026 두더지 교육 실험실 (Mole Education Lab). All rights reserved.</a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="js/data.js?v=20260608_0024"></script>
+    <script src="js/main.js?v=20260608_0024"></script>
+    <script src="js/admin_insights.js?v=20260608_0024"></script>
+</body>
+</html>
